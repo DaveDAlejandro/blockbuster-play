@@ -1,0 +1,1832 @@
+/* =========================================================
+   BLOCKBUSTER PLAY
+   CSS PRINCIPAL
+========================================================= */
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --yellow: #ffd400;
+    --yellow-dark: #eab600;
+
+    --blue: #07358a;
+    --blue-light: #1551b7;
+
+    --navy: #03183f;
+    --background: #021536;
+
+    --card-blue: #0b327f;
+
+    --text: #ffffff;
+    --muted: #aab7d1;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    margin: 0;
+
+    overflow-x: hidden;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+button,
+a {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.site-header {
+
+    position: relative;
+
+    z-index: 1000;
+
+    background: var(--navy);
+
+    border-bottom:
+        3px solid
+        var(--yellow);
+
+    transition:
+        background-color .3s ease,
+        box-shadow .3s ease,
+        backdrop-filter .3s ease;
+
+}
+
+
+/*
+    Estado del navbar cuando el usuario
+    comienza a hacer scroll.
+*/
+
+.site-header.scrolled {
+
+    background:
+        rgba(3, 24, 63, .88);
+
+    backdrop-filter:
+        blur(14px);
+
+    box-shadow:
+        0 8px 30px
+        rgba(0, 0, 0, .25);
+
+}
+
+
+.navbar {
+
+    min-height: 92px;
+
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.brand-logo {
+
+    width: 190px;
+
+    height: 78px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding-left: 17px;
+
+    background: #0b3b91;
+
+    border:
+        2px solid
+        var(--yellow);
+
+    color: var(--yellow);
+
+    line-height: .85;
+
+    clip-path:
+        polygon(
+            0 10%,
+            95% 0,
+            100% 86%,
+            8% 100%
+        );
+
+    transform:
+        rotate(-7deg);
+
+    flex-shrink: 0;
+
+    transition:
+        transform .3s ease,
+        filter .3s ease;
+
+}
+
+
+.brand-logo:hover {
+
+    transform:
+        rotate(-5deg)
+        scale(1.03);
+
+    filter:
+        brightness(1.1);
+
+}
+
+
+.brand-main {
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+}
+
+
+.brand-sub {
+
+    margin-left: 80px;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================================
+   NAV LINKS
+========================================================= */
+
+.navbar-nav .nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding:
+        13px
+        12px !important;
+
+    border-radius: 11px;
+
+    color: #eef3ff;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        transform .2s ease;
+
+}
+
+
+.navbar-nav .nav-link i {
+
+    color: var(--yellow);
+
+    font-size: 17px;
+
+}
+
+
+.navbar-nav .nav-link:hover {
+
+    color: #111;
+
+    background:
+        var(--yellow);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.navbar-nav .nav-link.active {
+
+    color: #111;
+
+    background:
+        var(--yellow);
+
+}
+
+
+.navbar-nav .nav-link:hover i,
+.navbar-nav .nav-link.active i {
+
+    color: #111;
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+
+    width: 225px;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding:
+        0 14px;
+
+    border:
+        1px solid
+        #7082a5;
+
+    border-radius: 24px;
+
+    background:
+        rgba(2, 16, 46, .55);
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.search-box:focus-within {
+
+    border-color:
+        var(--yellow);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255, 212, 0, .1);
+
+}
+
+
+.search-box i {
+
+    font-size: 18px;
+
+}
+
+
+.search-box input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    border: 0;
+
+    outline: 0;
+
+    background:
+        transparent;
+
+    color: white;
+
+}
+
+
+.search-box input::placeholder {
+
+    color:
+        #aab5cb;
+
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-button {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        2px solid
+        #48699f;
+
+    border-radius: 50%;
+
+    background:
+        #0b3a83;
+
+    color: white;
+
+    font-size: 23px;
+
+    transition:
+        transform .2s ease,
+        background-color .2s ease;
+
+}
+
+
+.profile-button:hover {
+
+    transform:
+        scale(1.08);
+
+    background:
+        var(--blue-light);
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero-section {
+
+    position: relative;
+
+    min-height: 440px;
+
+    height:
+        min(
+            48vw,
+            520px
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+}
+
+
+.hero-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-size: cover;
+
+    background-position: center;
+
+    transform:
+        scale(1.12);
+
+    will-change:
+        transform,
+        opacity;
+
+}
+
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(2, 19, 54, .98) 0%,
+            rgba(2, 19, 54, .85) 30%,
+            rgba(2, 19, 54, .25) 68%,
+            rgba(2, 19, 54, .10) 100%
+        );
+
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 600px;
+
+    padding-top: 20px;
+
+    opacity: 0;
+
+    will-change:
+        transform,
+        opacity;
+
+}
+
+
+.eyebrow {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color:
+        var(--yellow);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.hero-content h1 {
+
+    margin:
+        0 0 15px;
+
+    font-size:
+        clamp(
+            38px,
+            5vw,
+            65px
+        );
+
+    line-height: .98;
+
+    letter-spacing: -2px;
+
+    font-weight: 900;
+
+}
+
+
+.hero-content p {
+
+    max-width: 570px;
+
+    margin-bottom: 25px;
+
+    color: #f0f3fa;
+
+    font-size: 18px;
+
+    line-height: 1.4;
+
+}
+
+
+.hero-actions {
+
+    display: flex;
+
+    gap: 14px;
+
+}
+
+
+/* =========================================================
+   BOTÓN AMARILLO
+========================================================= */
+
+.btn-yellow {
+
+    padding:
+        11px
+        23px;
+
+    border:
+        2px solid
+        var(--yellow);
+
+    border-radius: 13px;
+
+    background:
+        var(--yellow);
+
+    color: #111;
+
+    font-weight: 800;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+
+}
+
+
+.btn-yellow:hover {
+
+    background:
+        #ffe34e;
+
+    border-color:
+        #ffe34e;
+
+    color: #111;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 22px
+        rgba(255, 212, 0, .25);
+
+}
+
+
+.btn-yellow:active {
+
+    transform:
+        translateY(1px)
+        scale(.98);
+
+}
+
+
+/* =========================================================
+   QUICK LINKS
+========================================================= */
+
+.quick-links {
+
+    position: relative;
+
+    z-index: 10;
+
+    margin-top: -1px;
+
+}
+
+
+.quick-card {
+
+    position: relative;
+
+    min-height: 88px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding:
+        16px 18px;
+
+    overflow: hidden;
+
+    border-radius: 13px;
+
+    color: white;
+
+    transition:
+        transform .25s ease,
+        filter .25s ease,
+        box-shadow .25s ease;
+
+}
+
+
+.quick-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+
+    height: 120px;
+
+    right: -50px;
+
+    bottom: -70px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, .12);
+
+    transition:
+        transform .4s ease;
+
+}
+
+
+.quick-card:hover::after {
+
+    transform:
+        scale(2);
+
+}
+
+
+.quick-card:hover {
+
+    color: inherit;
+
+    transform:
+        translateY(-5px);
+
+    filter:
+        brightness(1.08);
+
+    box-shadow:
+        0 12px 25px
+        rgba(0, 0, 0, .2);
+
+}
+
+
+.quick-card.yellow {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd300,
+            #eeb800
+        );
+
+    color: #111;
+
+}
+
+
+.quick-card.blue {
+
+    background:
+        linear-gradient(
+            135deg,
+            #114ab0,
+            #092e82
+        );
+
+}
+
+
+.quick-card i {
+
+    font-size: 32px;
+
+    flex-shrink: 0;
+
+}
+
+
+.quick-card strong,
+.quick-card span {
+
+    display: block;
+
+}
+
+
+.quick-card strong {
+
+    font-size: 15px;
+
+    line-height: 1.1;
+
+}
+
+
+.quick-card span {
+
+    margin-top: 4px;
+
+    font-size: 11px;
+
+    opacity: .85;
+
+}
+
+
+/* =========================================================
+   CATÁLOGOS
+========================================================= */
+
+.catalog-container {
+
+    padding:
+        0 1.25rem;
+
+}
+
+
+.catalog-section {
+
+    margin-top: 38px;
+
+    opacity: 0;
+
+    will-change:
+        transform,
+        opacity;
+
+}
+
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 14px;
+
+}
+
+
+.section-heading h2 {
+
+    margin: 0;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+.section-heading::after {
+
+    content: "";
+
+    height: 2px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--yellow),
+            rgba(255, 212, 0, .15)
+        );
+
+}
+
+
+.section-heading a {
+
+    color:
+        var(--yellow);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   CARRUSEL
+========================================================= */
+
+.movie-carousel-wrapper {
+
+    position: relative;
+
+}
+
+
+.movie-row {
+
+    display: flex;
+
+    gap: 16px;
+
+    padding:
+        2px
+        2px
+        12px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+    scroll-behavior:
+        smooth;
+
+}
+
+
+.movie-row::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.movie-card {
+
+    position: relative;
+
+    flex:
+        0 0 172px;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background:
+        #071d48;
+
+    cursor: pointer;
+
+    transition:
+        transform .3s
+        cubic-bezier(.2,.8,.2,1),
+        box-shadow .3s ease;
+
+    will-change:
+        transform;
+
+}
+
+
+.movie-card:hover {
+
+    transform:
+        translateY(-8px)
+        scale(1.04);
+
+    z-index: 4;
+
+    box-shadow:
+        0 18px 40px
+        rgba(0, 0, 0, .45);
+
+}
+
+
+.poster-wrapper {
+
+    position: relative;
+
+    aspect-ratio:
+        2 / 3;
+
+    overflow: hidden;
+
+}
+
+
+.movie-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform .5s
+        cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+.movie-card:hover img {
+
+    transform:
+        scale(1.08);
+
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.movie-badges {
+
+    position: absolute;
+
+    top: 8px;
+
+    left: 8px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.movie-badge {
+
+    padding:
+        4px 7px;
+
+    border-radius: 4px;
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+}
+
+
+.badge-yellow {
+
+    background:
+        var(--yellow);
+
+    color:
+        #111;
+
+}
+
+
+.badge-blue {
+
+    background:
+        #0b4fbd;
+
+    color: white;
+
+}
+
+
+/* =========================================================
+   INFORMACIÓN AL HACER HOVER
+========================================================= */
+
+.movie-hover {
+
+    position: absolute;
+
+    inset:
+        auto 0 0;
+
+    padding:
+        55px
+        11px
+        11px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0, 0, 0, .94)
+        );
+
+    transform:
+        translateY(100%);
+
+    transition:
+        transform .25s ease;
+
+}
+
+
+.movie-card:hover .movie-hover {
+
+    transform:
+        translateY(0);
+
+}
+
+
+.movie-hover strong {
+
+    font-size: 14px;
+
+}
+
+
+.movie-hover span {
+
+    color:
+        #c3cee3;
+
+    font-size: 10px;
+
+}
+
+
+.play-button {
+
+    width: 34px;
+
+    height: 34px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 6px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        var(--yellow);
+
+    color: #111;
+
+}
+
+
+/* =========================================================
+   FLECHAS
+========================================================= */
+
+.movie-arrow {
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 43%;
+
+    width: 42px;
+
+    height: 42px;
+
+    display: grid;
+
+    place-items: center;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(25, 51, 98, .94);
+
+    color: white;
+
+    font-size: 21px;
+
+    transition:
+        transform .2s ease,
+        background-color .2s ease;
+
+}
+
+
+.movie-arrow:hover {
+
+    background:
+        var(--yellow);
+
+    color: #111;
+
+    transform:
+        scale(1.08);
+
+}
+
+
+.movie-prev {
+
+    left: -4px;
+
+}
+
+
+.movie-next {
+
+    right: -4px;
+
+}
+
+
+/* =========================================================
+   PÁGINAS DE CATÁLOGO
+========================================================= */
+
+.catalog-page,
+.search-results {
+
+    padding-top: 40px;
+
+}
+
+
+.catalog-title {
+
+    display: flex;
+
+    align-items: end;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+
+.catalog-title h2 {
+
+    margin: 0;
+
+    font-size:
+        clamp(
+            30px,
+            4vw,
+            50px
+        );
+
+    font-weight: 900;
+
+}
+
+
+.catalog-title p {
+
+    margin:
+        7px 0 0;
+
+    color:
+        var(--muted);
+
+}
+
+
+.catalog-count {
+
+    padding:
+        8px 13px;
+
+    border:
+        1px solid
+        #294c89;
+
+    border-radius:
+        20px;
+
+    color:
+        var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+.filter-bar {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+}
+
+
+.filter-bar::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+.filter-button {
+
+    padding:
+        8px 16px;
+
+    border:
+        1px solid
+        #34528b;
+
+    border-radius:
+        20px;
+
+    background:
+        transparent;
+
+    color:
+        #d5deef;
+
+    white-space:
+        nowrap;
+
+    transition:
+        .2s;
+
+}
+
+
+.filter-button:hover,
+.filter-button.active {
+
+    border-color:
+        var(--yellow);
+
+    background:
+        var(--yellow);
+
+    color:
+        #111;
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.catalog-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(
+                160px,
+                1fr
+            )
+        );
+
+    gap: 18px;
+
+}
+
+
+.catalog-grid .movie-card {
+
+    width: 100%;
+
+    flex: initial;
+
+}
+
+
+/* =========================================================
+   ESTADO VACÍO
+========================================================= */
+
+.empty-state {
+
+    padding:
+        60px 20px;
+
+    border:
+        1px dashed
+        #35548d;
+
+    border-radius:
+        12px;
+
+    text-align:
+        center;
+
+    color:
+        var(--muted);
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.movie-modal-content {
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 500px;
+
+    border:
+        1px solid
+        #31538d;
+
+    border-radius:
+        15px;
+
+    background:
+        #041a3d;
+
+    color:
+        white;
+
+}
+
+
+.modal-close {
+
+    position: absolute;
+
+    z-index: 10;
+
+    top: 15px;
+
+    right: 15px;
+
+}
+
+
+.modal-backdrop-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-size:
+        cover;
+
+    background-position:
+        center;
+
+    opacity:
+        .5;
+
+}
+
+
+.modal-gradient {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #041a3d 0%,
+            rgba(4, 26, 61, .92) 40%,
+            rgba(4, 26, 61, .55) 100%
+        );
+
+}
+
+
+.modal-info {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: end;
+
+    gap: 30px;
+
+    padding: 35px;
+
+}
+
+
+.modal-poster {
+
+    width: 180px;
+
+    flex-shrink: 0;
+
+    opacity: 0;
+
+}
+
+
+.modal-poster img {
+
+    width: 100%;
+
+    border-radius: 8px;
+
+}
+
+
+.modal-text {
+
+    max-width: 530px;
+
+    padding-bottom: 20px;
+
+    opacity: 0;
+
+}
+
+
+.modal-text h2 {
+
+    margin:
+        0 0 8px;
+
+    font-size: 42px;
+
+    font-weight: 900;
+
+}
+
+
+.modal-meta {
+
+    color:
+        #c5d0e4;
+
+    font-size: 13px;
+
+}
+
+
+.modal-text > p:not(.modal-meta) {
+
+    color:
+        #e3e8f2;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1199px) {
+
+    .brand-logo {
+
+        width: 165px;
+
+    }
+
+
+    .navbar-nav .nav-link {
+
+        padding-left:
+            8px !important;
+
+        padding-right:
+            8px !important;
+
+        font-size: 12px;
+
+    }
+
+
+    .search-box {
+
+        width: 185px;
+
+    }
+
+}
+
+
+@media (max-width: 991px) {
+
+    .navbar {
+
+        min-height: 80px;
+
+    }
+
+
+    .navbar-collapse {
+
+        padding:
+            20px 0 10px;
+
+    }
+
+
+    .navbar-nav .nav-link {
+
+        font-size: 14px;
+
+    }
+
+
+    .search-box {
+
+        width: 100%;
+
+    }
+
+
+    .hero-section {
+
+        height: 500px;
+
+    }
+
+
+    .catalog-grid {
+
+        grid-template-columns:
+            repeat(
+                auto-fill,
+                minmax(
+                    145px,
+                    1fr
+                )
+            );
+
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .brand-logo {
+
+        width: 145px;
+
+        height: 63px;
+
+    }
+
+
+    .brand-main {
+
+        font-size: 15px;
+
+    }
+
+
+    .brand-sub {
+
+        margin-left: 60px;
+
+        font-size: 15px;
+
+    }
+
+
+    .hero-section {
+
+        min-height: 430px;
+
+        height: 500px;
+
+    }
+
+
+    .hero-overlay {
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(2, 19, 54, .98),
+                rgba(2, 19, 54, .67) 70%,
+                rgba(2, 19, 54, .3)
+            );
+
+    }
+
+
+    .hero-content {
+
+        padding-top: 40px;
+
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 43px;
+
+    }
+
+
+    .hero-content p {
+
+        font-size: 16px;
+
+    }
+
+
+    .quick-links {
+
+        margin-top: 10px;
+
+    }
+
+
+    .quick-card {
+
+        min-height: 78px;
+
+        padding: 13px;
+
+        gap: 10px;
+
+    }
+
+
+    .quick-card i {
+
+        font-size: 26px;
+
+    }
+
+
+    .quick-card strong {
+
+        font-size: 12px;
+
+    }
+
+
+    .quick-card span {
+
+        font-size: 10px;
+
+    }
+
+
+    .section-heading h2 {
+
+        font-size: 18px;
+
+    }
+
+
+    .movie-card {
+
+        flex-basis:
+            145px;
+
+    }
+
+
+    .movie-arrow {
+
+        display: none;
+
+    }
+
+
+    .catalog-title {
+
+        align-items:
+            start;
+
+        gap: 15px;
+
+    }
+
+
+    .catalog-count {
+
+        display: none;
+
+    }
+
+
+    .catalog-grid {
+
+        grid-template-columns:
+            repeat(
+                auto-fill,
+                minmax(
+                    130px,
+                    1fr
+                )
+            );
+
+        gap: 12px;
+
+    }
+
+
+    .modal-info {
+
+        flex-direction:
+            column;
+
+        align-items:
+            start;
+
+    }
+
+
+    .modal-poster {
+
+        width:
+            130px;
+
+    }
+
+
+    .modal-text h2 {
+
+        font-size:
+            32px;
+
+    }
+
+}
+
+
+/* =========================================================
+   REDUCCIÓN DE MOVIMIENTO
+   Importante para accesibilidad.
+
+   Si el usuario tiene activada la opción de sistema
+   "reducir movimiento", desactivamos animaciones grandes.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+        scroll-behavior:
+            auto !important;
+
+    }
+
+}
